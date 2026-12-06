@@ -13,17 +13,7 @@ jobs:
       id-token: write
       contents: read
     with:
-      content_security_policy: >-
-        default-src 'self';
-        script-src 'self' 'unsafe-inline';
-        style-src 'self' https://fonts.googleapis.com;
-        font-src https://fonts.gstatic.com;
-        img-src 'self' data: blob:;
-        worker-src 'self';
-        object-src 'none';
-        base-uri 'self';
-        form-action 'self';
-        frame-ancestors 'none'
+      content_security_policy: ${{ vars.CONTENT_SECURITY_POLICY }}
     secrets:
       AWS_STATIC_SITE_ROLE_TO_ASSUME: ${{ secrets.AWS_STATIC_SITE_ROLE_TO_ASSUME }}
       HOSTED_ZONE_NAME: ${{ secrets.HOSTED_ZONE_NAME }}
